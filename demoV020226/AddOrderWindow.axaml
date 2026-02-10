@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoV020226.AddOrderWindow"
+        x:CompileBindings="False"
+        Title="AddOrderWindow">
+    <DockPanel>
+        <Grid ColumnDefinitions="*, *" DockPanel.Dock="Top">
+            <Button Grid.Column="0" Click="BackButton_OnClick" Content="Back"/>
+            <TextBlock IsVisible="False" x:Name="FioTextBlock" Grid.Column="1"/>
+        </Grid>
+        <Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="30" Width="760" Height="350">
+                <ListBox x:Name="ProductsListBox">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border>
+                                <Grid ColumnDefinitions="*, *, *, *">
+                                    <StackPanel Grid.Column="0">
+                                        <Image Source="{Binding Product.ParseImage}" Width="140" Height="180"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Product.ProductName}"/>
+                                        <TextBlock Text="{Binding Product.ProductDescription}"/>
+                                        <TextBlock Text="{Binding Product.ProductManufacturer}"/>
+                                        <TextBlock Text="{Binding Product.ProductCost}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Product.ProductDiscountAmount}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Content="-" Background="Red" Click="MinusButton_OnClick"/>
+                                        <TextBlock Text="{Binding Count}"/>
+                                        <Button Content="+" Background="Green" Click="PlusButton_OnClick"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+        </Grid>
+        <Grid ColumnDefinitions="*, *, *" DockPanel.Dock="Bottom">
+            <Button Content="Order" Click="OrderButton_OnClick" Grid.Column="0"/>
+            <ComboBox x:Name="PPComboBox" PlaceholderText="Пукнт" Grid.Column="1"/>
+            <TextBlock x:Name="ErrorTextBlock" Foreground="Red" IsVisible="False" Grid.Column="2"/>
+        </Grid>
+    </DockPanel>
+</Window>

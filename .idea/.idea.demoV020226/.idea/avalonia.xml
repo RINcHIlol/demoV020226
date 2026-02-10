@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="demoV020226/AddOrder.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/AddOrderWindow.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/AdminWindow.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/MainWindow.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/ProductsWindow.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/UpdateStatusWindow.axaml" value="demoV020226/demoV020226.csproj" />
+        <entry key="demoV020226/WorkWithOrderWindow.axaml" value="demoV020226/demoV020226.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

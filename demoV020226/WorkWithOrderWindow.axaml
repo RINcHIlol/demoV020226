@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoV020226.WorkWithOrderWindow"
+        x:CompileBindings="False"
+        Title="WorkWithOrderWindow">
+        <DockPanel>
+                <Grid ColumnDefinitions="*" DockPanel.Dock="Top">
+                        <Button Content="Back" Click="BackButton_OnClick" Grid.Column="0"/>
+                </Grid>
+                <Border>
+                        <ListBox x:Name="OrdersListBox">
+                                <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                                <Border Padding="5" Margin="5" BorderBrush="Gray" BorderThickness="1">
+                                                        <StackPanel>
+                                                                <TextBlock Text="{Binding user.UserFio}" FontWeight="Bold"/>
+                                                                <TextBlock Text="{Binding OrderStatus}"/>
+                                                                <TextBlock Text="{Binding OrderOrderDate}"/>
+                                                                <TextBlock Text="{Binding OrderDeliveryDate}"/>
+                                                                <TextBlock Text="Products:" FontWeight="Bold"/>
+                                                                <ItemsControl ItemsSource="{Binding products}">
+                                                                        <ItemsControl.ItemTemplate>
+                                                                                <DataTemplate>
+                                                                                        <TextBlock Text="{Binding ProductName}"/>
+                                                                                </DataTemplate>
+                                                                        </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                        </StackPanel>
+                                                        <Border.ContextMenu>
+                                                                <ContextMenu>
+                                                                        <MenuItem Header="Status" Click="UpdateStatusMenuItem_OnClick"/>
+                                                                        <MenuItem Header="Delivery" Click="UpdateDeliveryMenuItem_OnClick"/>
+                                                                </ContextMenu>
+                                                        </Border.ContextMenu>
+                                                </Border>
+                                        </DataTemplate>
+                                </ListBox.ItemTemplate>
+                        </ListBox>
+                </Border>
+        </DockPanel>
+</Window>

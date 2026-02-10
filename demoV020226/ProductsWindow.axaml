@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoV020226.ProductsWindow"
+        x:CompileBindings="False"
+        Title="ProductsWindow">
+        <DockPanel>
+                <Grid ColumnDefinitions="*, *, *, *, *, *, *, *" DockPanel.Dock="Top">
+                        <Button Content="Back" Click="BackButton_OnClick" Grid.Column="0"/>
+                        <ComboBox x:Name="FilerComboBox" SelectionChanged="FilerComboBox_OnSelectionChanged" Grid.Column="1" PlaceholderText="Фильтрация">
+                                <ComboBoxItem Content="-"/>
+                                <ComboBoxItem Content="Убывание"/>
+                                <ComboBoxItem Content="Возрастание"/>
+                        </ComboBox>
+                        <ComboBox x:Name="SortComboBox" SelectionChanged="SortComboBox_OnSelectionChanged" Grid.Column="2" PlaceholderText="Сортировка">
+                                <ComboBoxItem Content="Все диапазоны"/>
+                                <ComboBoxItem Content="0-9,99%"/>
+                                <ComboBoxItem Content="10-14,99%"/>
+                                <ComboBoxItem Content="15% и более"/>
+                        </ComboBox>
+                        <TextBox Watermark="Поиск" x:Name="SearchTextBox" TextChanging="SearchTextBox_OnTextChanging" Grid.Column="3"/>
+                        <TextBlock x:Name="CountTextBlock" Grid.Column="4"/>
+                        <TextBlock x:Name="FioTextBlock" Text="Guest" Grid.Column="5"/>
+                        <Button x:Name="OrderButton" Content="Order" Grid.Column="6" Click="OrderButton_OnClick" IsVisible="False"/>
+                        <Button x:Name="WorkWithOrderButton" Content="Work" Grid.Column="7" Click="WorkWithOrderButton_OnClick" IsVisible="False"/>
+                </Grid>
+                <Border>
+                        <ListBox x:Name="ProductsListBox">
+                                <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                                <Border>
+                                                        <Grid ColumnDefinitions="*, *, *">
+                                                                <StackPanel Grid.Column="0">
+                                                                        <Image Source="{Binding ParseImage}" Width="220" Height="300"/>
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                        <TextBlock Text="{Binding ProductName}"/>
+                                                                        <TextBlock Text="{Binding ProductDescription}"/>
+                                                                        <TextBlock Text="{Binding ProductManufacturer}"/>
+                                                                        <TextBlock Text="{Binding ProductCost}"/>
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="2">
+                                                                        <TextBlock Text="{Binding ProductDiscountAmount}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </StackPanel>
+                                                        </Grid>
+                                                        <Border.ContextMenu>
+                                                                <ContextMenu>
+                                                                        <MenuItem Header="Add" Click="AddMenuItem_OnClick"/>
+                                                                </ContextMenu>
+                                                        </Border.ContextMenu>
+                                                </Border>
+                                        </DataTemplate>
+                                </ListBox.ItemTemplate>
+                        </ListBox>
+                </Border>
+        </DockPanel>
+</Window>

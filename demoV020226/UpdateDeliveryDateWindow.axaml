@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoV020226.UpdateDeliveryDateWindow"
+        Title="UpdateDeliveryDateWindow">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" Spacing="10">
+        <DatePicker x:Name="DeliveryDatePicker" />
+        <TimePicker x:Name="DeliveryTimePicker" />
+        <TextBlock x:Name="ErrorTextBlock" Foreground="Red" Text="Заполните данные" IsVisible="False"/>
+        <Button Content="Update" Click="UpdateStatusButton_OnClick"/>
+        <Button Content="Cancel" Click="CancelButton_OnClick"/>
+    </StackPanel>
+</Window>
